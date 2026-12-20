@@ -71,6 +71,23 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;paddin
 .pinf{padding:34px 28px;display:flex;flex-direction:column;gap:12px}.pinf h2{margin:0;font-weight:400;font-size:1.8rem;line-height:1.15}
 .pclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem;z-index:2}
 @media(max-width:640px){.pbox{grid-template-columns:1fr}.pimg{aspect-ratio:1/1}.pinf{padding:22px 18px}}
+.live{background:#1a1412;color:#f3ece0;padding:22px 20px;text-align:center}.live .tag{display:inline-block;background:#d32f2f;color:#fff;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;margin-bottom:8px}.live .tag.soon{background:var(--gold)}.live h3{margin:4px 0 6px;font-weight:400;font-size:1.4rem}.live p{margin:0 0 14px;color:#cfc3b0}.live .btn{background:#f3ece0;color:#1a1a1a;border-color:#f3ece0}
+.vgrid{display:flex;gap:16px;overflow-x:auto;padding:10px 28px 30px;max-width:1200px;margin:auto;scroll-snap-type:x mandatory}
+.vt{position:relative;flex:0 0 clamp(180px,26vw,260px);aspect-ratio:9/16;background:#000;scroll-snap-align:start;overflow:hidden}.vt video{width:100%;height:100%;object-fit:cover}
+.vt .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 12px 12px;background:linear-gradient(transparent,#000c);color:#fff;font-size:.85rem;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.vt .mute{position:absolute;top:8px;right:8px;background:#0008;color:#fff;border:0;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.vt .btn{background:#fff;color:#111;border-color:#fff;padding:7px 12px}
+.lpop{position:fixed;inset:0;background:#000d;z-index:40;display:flex;align-items:center;justify-content:center;padding:12px}.lpop[hidden]{display:none}
+.lbox{background:var(--bg);width:100%;max-width:1000px;max-height:94vh;display:flex;flex-direction:column;overflow:auto}
+.lj{padding:28px;max-width:380px;margin:auto}
+.lhead{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lbody{display:grid;grid-template-columns:1fr 300px;min-height:0}
+.lvid{position:relative;background:#000;min-height:240px;aspect-ratio:16/9}.lvid video{width:100%;height:100%;object-fit:contain}
+#lwait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;letter-spacing:.1em}
+.lchat{display:flex;flex-direction:column;border-left:1px solid var(--line);min-height:240px;max-height:60vh}
+#llog{flex:1;overflow:auto;padding:10px;font-size:.85rem}.lm{margin-bottom:6px;word-break:break-word}.lm.me{color:var(--gold)}
+.lin{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.lin input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);padding:8px}
+@media(max-width:760px){.lbody{grid-template-columns:1fr}.lchat{border-left:0;border-top:1px solid var(--line)}}
 .veil{position:fixed;inset:0;background:#0007;z-index:15;display:none}.veil.on{display:block}
 .wa{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px;font-size:.85rem;z-index:6;box-shadow:0 2px 10px #0004}
 footer{background:#111;color:#bfb5a3;text-align:center;padding:44px 20px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
@@ -84,6 +101,8 @@ footer .logo{color:#f3ece0;margin-bottom:10px}footer a{color:#d4b886;text-decora
 <header><button class="lnk l" id="goShop">Shop</button><div class="logo">SOMPHIL BEAUTY RANGES</div><button class="lnk r" id="cartBtn">Cart (<span id="cnt">0</span>)</button></header>
 <div class="hero"><small>The collection</small><h1>Beauty, beautifully curated</h1><p>Lips, face, eyes and more, chosen to bring out your best.</p><button class="btn" id="shopNow">Shop now</button></div>
 <div class="strip"><span>Pay on delivery</span><span>Order via WhatsApp</span><span>Wide shade ranges</span></div>
+<div id="liveBox" class="live" hidden></div>
+<div id="vidSec" hidden><div class="sec"><h2>Beauty in Motion</h2><p>Short looks and tutorials, tap the sound icon to listen.</p></div><div class="vgrid" id="vgrid"></div></div>
 <div class="sec" id="shop"><h2>Shop the Collection</h2><p>Choose your shade and add it to your cart.</p></div>
 <div class="bar" id="bar"></div>
 <div class="grid" id="grid"></div>
@@ -102,13 +121,23 @@ footer .logo{color:#f3ece0;margin-bottom:10px}footer a{color:#d4b886;text-decora
 <div id="admState" class="msg" hidden></div>
 <div class="admin" id="admin" hidden>
 <h2>Backend · SOMPHIL BEAUTY RANGES</h2>
-<div id="tabs" style="display:none;gap:8px;margin-bottom:14px"><button class="chip on" id="tO">Orders &amp; customers</button><button class="chip" id="tP">Products</button><button class="chip" id="tA">Account</button><button class="chip" id="tX">Log out</button></div>
-<div id="login"></div><div id="orders" hidden><p>Loading…</p></div><div id="prods" hidden></div><div id="acct" hidden></div></div>
+<div id="tabs" style="display:none;gap:8px;margin-bottom:14px"><button class="chip on" id="tO">Orders &amp; customers</button><button class="chip" id="tP">Products</button><button class="chip" id="tV">Videos</button><button class="chip" id="tL">Live session</button><button class="chip" id="tA">Account</button><button class="chip" id="tX">Log out</button></div>
+<div id="login"></div><div id="orders" hidden><p>Loading…</p></div><div id="prods" hidden></div><div id="acct" hidden></div><div id="vids" hidden></div><div id="livep" hidden></div></div>
 </div>
 
+<div class="lpop" id="lpop" hidden><div class="lbox">
+ <div class="lj" id="ljoin"><h3 style="margin:0 0 10px;font-weight:400">Join the live session</h3><label class="field">Your name<input id="lname" maxlength="30" autocomplete="name"></label><div class="err" id="ler"></div><button class="btn" id="lgo">Join now</button> <button class="chip" id="lcancel">Cancel</button></div>
+ <div id="lmain" hidden>
+  <div class="lhead"><strong id="lst">Connecting…</strong><span id="lcount"></span><button class="btn ghost" id="lleave">Leave</button></div>
+  <div class="lbody"><div class="lvid"><video id="lvid" autoplay playsinline></video><div id="lwait">Waiting for the host…</div></div>
+  <div class="lchat"><div id="llog"></div><div class="lin"><input id="lmsg" placeholder="Say something…" maxlength="200"><button class="btn" id="lsend">Send</button></div></div></div>
+ </div>
+</div></div>
 <script>
 const CUR="GH₵";
-const WA="233245591369"; // WhatsApp number, digits only with country code, e.g. 233XXXXXXXXX
+const WA="233245591369";
+// Firebase (optional): fill these in to share products, orders, videos and live status across all visitors when you host this file yourself.
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""}; // WhatsApp number, digits only with country code, e.g. 233XXXXXXXXX
 const DEF=[
 ["Velvet Matte Lipstick","Lips",14,"💄",["#b71c1c","#e57373","#880e4f","#6d4c41"]],
 ["Glossy Plump Lip Gloss","Lips",11,"💋",["#f8bbd0","#ef9a9a","#ce93d8"]],
@@ -138,6 +167,7 @@ let assetsNs=null;
 function shrink(file,max,q){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("Couldn't process that image.")),"image/jpeg",q)};im.onerror=()=>rej(new Error("Couldn't read that image."));im.src=u})}
 async function uploadImg(file){
   if(!file.type.startsWith("image/"))throw new Error("Please choose an image file.");
+  if(fbMode)return await fbPut(await shrink(file,800,.82),"images");
   if(local){const b=await shrink(file,480,.7);return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}
   if(!assetsNs)throw new Error("Photo upload isn't available for this account.");
   const b=await shrink(file,800,.82);const a=await assetsNs.upload(b);return a.url;
@@ -258,21 +288,29 @@ function localDb(){
   });
   return{collection:c=>({doc:id=>doc(c,id),onSnapshot:cb=>{const f=()=>cb({docs:ix(c).map(id=>({data:()=>rd(c+"/"+id)}))});f();window.addEventListener("sbr",f);window.addEventListener("storage",f)}})};
 }
-let local=false,ready=false;
+let local=false,ready=false,M={videos:[],live:{}};
 (async()=>{
   try{
+    await new Promise(r=>setTimeout(r,0));
     let c=null;try{c=await claude.use("db")}catch(e){}
+    if(!c&&typeof claude==="undefined"&&FIREBASE_CONFIG.projectId){try{c=await fbInit();fbMode=true;uid=fbAuth.currentUser?fbAuth.currentUser.uid:null;owner=true}catch(e){console.error(e);c=null}}
     if(!c&&typeof claude!=="undefined")return;
     if(!c){local=true;c=localDb();uid="local";owner=true;
       const p=document.createElement("p");p.style.cssText="color:var(--mut);font-size:.85rem";p.textContent="Browser mode: orders, products and login are saved in this browser only. Customers' orders also reach you on WhatsApp.";$("admin").insertBefore(p,$("tabs"))}
     db=c;
-    if(!local)try{assetsNs=await claude.use("assets")}catch(e){}
+    if(!local&&!fbMode)try{assetsNs=await claude.use("assets")}catch(e){}
     db.collection("catalog").doc("main").onSnapshot(sn=>{if(sn.exists&&Array.isArray(sn.data().items)&&sn.data().items.length)setP(sn.data().items)},()=>{});
+    db.collection("media").doc("main").onSnapshot(sn=>{if(sn.exists){const v=sn.data()||{};M={videos:Array.isArray(v.videos)?v.videos:[],live:v.live||{}};renderMedia()}},()=>{});
     let u=null;if(!local)try{u=await claude.use("user")}catch(e){}
     if(u)try{uid=await u.id()}catch(e){}
-    if(local||(u&&await u.isOwner())){
-      owner=true;
-      db.collection("orders").onSnapshot(s=>{
+    if(local||(u&&await u.isOwner())){owner=true;watchOrders()}
+  }catch(e){console.error(e)}finally{ready=true;setTimeout(route,0)}
+})();
+if(WA){$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello SOMPHIL BEAUTY RANGES, I have a question.");$("wa").hidden=false}
+
+function watchOrders(){
+  if(ordersOn||!db)return;ordersOn=true;
+  db.collection("orders").onSnapshot(s=>{
         const box=$("orders");box.innerHTML="";
         const docs=[...s.docs].flatMap(d=>d.data().list||[]).sort((a,b)=>b.created-a.created);
         if(!docs.length){box.textContent="No orders yet.";return}
@@ -283,12 +321,8 @@ let local=false,ready=false;
           const s2=document.createElement("small");s2.textContent=o.name+" · "+o.phone+" · "+o.address+" · "+o.payment+(o.notes?" · "+o.notes:"")+" · "+new Date(o.created).toLocaleString();
           d.append(t,s1,s2);box.append(d);
         });
-      },()=>{$("orders").textContent="Couldn't load orders."});
-    }
-  }catch(e){console.error(e)}finally{ready=true;setTimeout(route,0)}
-})();
-if(WA){$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello SOMPHIL BEAUTY RANGES, I have a question.");$("wa").hidden=false}
-
+  },()=>{ordersOn=false;$("orders").textContent="Couldn't load orders."});
+}
 function note(t){const n=$("note");n.textContent=t;n.hidden=false;setTimeout(()=>n.hidden=true,5000)}
 const DEF_USER="admin",DEF_PASS="Somphil@2026";
 let unlocked=false;
@@ -300,13 +334,37 @@ async function hash(pw,salt){
 }
 const uuid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);
 async function getAuth(){try{const sn=await authDoc().get();return sn.exists?sn.data():null}catch(e){return undefined}}
-function tab(n){["orders","prods","acct"].forEach(k=>$(k).hidden=k!==n);$("tO").classList.toggle("on",n==="orders");$("tP").classList.toggle("on",n==="prods");$("tA").classList.toggle("on",n==="acct");
+const TABS={orders:"tO",prods:"tP",vids:"tV",livep:"tL",acct:"tA"};
+function tab(n){Object.keys(TABS).forEach(k=>{$(k).hidden=k!==n;$(TABS[k]).classList.toggle("on",k===n)});
   if(n==="prods"){draft=JSON.parse(JSON.stringify(P));renderProds()}
+  if(n==="vids"){vdraft=JSON.parse(JSON.stringify(M.videos||[]));renderVids()}
+  if(n==="livep"){ldraft=JSON.parse(JSON.stringify(M.live||{}));renderLiveEd()}
   if(n==="acct")renderAcct(false)}
 function showTabs(){unlocked=true;$("login").innerHTML="";$("tabs").style.display="flex";tab("orders")}
-function lock(){unlocked=false;$("tabs").style.display="none";["orders","prods","acct"].forEach(k=>$(k).hidden=true);renderLogin()}
+function lock(){if(fbMode&&fbAuth.currentUser&&!fbAuth.currentUser.isAnonymous){showTabs();return}unlocked=false;$("tabs").style.display="none";Object.keys(TABS).forEach(k=>$(k).hidden=true);renderLogin()}
 function fld(label,type,id){const d=document.createElement("label");d.className="field";d.textContent=label;const e=document.createElement("input");e.type=type;e.id=id;e.autocomplete=type==="password"?"current-password":"username";d.append(e);return d}
+function renderFbLogin(){
+  const box=$("login");box.innerHTML="";
+  const w=document.createElement("div");w.style.maxWidth="340px";
+  const h=document.createElement("h3");h.textContent="Admin login";
+  const er=document.createElement("div");er.className="err";
+  const go=document.createElement("button");go.className="btn";go.textContent="Sign in";
+  w.append(h,fld("Email","email","lu"),fld("Password","password","lp"),er,go);
+  go.onclick=async()=>{er.textContent="";go.disabled=true;try{await fbAuth.signInWithEmailAndPassword($("lu").value.trim(),$("lp").value);showTabs()}catch(e){er.textContent="Wrong email or password."}go.disabled=false};
+  box.append(w);
+}
+function renderFbAcct(){
+  const box=$("acct");box.innerHTML="";const u=fbAuth.currentUser;
+  const w=document.createElement("div");w.style.maxWidth="340px";
+  const h=document.createElement("h3");h.textContent="Change password";
+  const p=document.createElement("p");p.style.color="var(--mut)";p.textContent="We'll email a password reset link to "+(u&&u.email?u.email:"your admin email")+".";
+  const st=document.createElement("div");st.style.margin="8px 0";
+  const go=document.createElement("button");go.className="btn";go.textContent="Send reset email";
+  go.onclick=async()=>{try{await fbAuth.sendPasswordResetEmail(u.email);st.textContent="Reset email sent."}catch(e){st.textContent="Couldn't send the email. Try again."}};
+  w.append(h,p,go,st);box.append(w);
+}
 async function renderLogin(){
+  if(fbMode)return renderFbLogin();
   const box=$("login");box.innerHTML="";
   const a=await getAuth();
   const w=document.createElement("div");w.style.cssText="max-width:340px";
@@ -328,6 +386,7 @@ async function renderLogin(){
   box.append(w);
 }
 function renderAcct(first){
+  if(fbMode)return renderFbAcct();
   const box=first?$("login"):$("acct");box.innerHTML="";
   const w=document.createElement("div");w.style.maxWidth="340px";
   const h=document.createElement("h3");h.textContent=first?"Set your own login to continue":"Change login details";
@@ -380,6 +439,186 @@ function renderPop(id){
 }
 $("pop").onclick=e=>{if(e.target===$("pop"))closePop()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+let fbMode=false,fbAuth=null,fbStorage=null,ordersOn=false;
+function loadScript(src){return new Promise((res,rej)=>{const x=document.createElement("script");x.src=src;x.onload=res;x.onerror=()=>rej(new Error("Couldn't load "+src));document.head.append(x)})}
+async function fbInit(){
+  const B="https://www.gstatic.com/firebasejs/10.12.2/";
+  await loadScript(B+"firebase-app-compat.js");
+  await Promise.all(["firebase-auth-compat.js","firebase-firestore-compat.js","firebase-storage-compat.js"].map(f=>loadScript(B+f)));
+  firebase.initializeApp(FIREBASE_CONFIG);
+  fbAuth=firebase.auth();
+  try{fbStorage=firebase.storage()}catch(e){}
+  if(!fbAuth.currentUser)await fbAuth.signInAnonymously();
+  fbAuth.onAuthStateChanged(u=>{if(u){uid=u.uid;if(!u.isAnonymous)watchOrders()}});
+  return firebase.firestore();
+}
+async function fbPut(blob,folder){if(!fbStorage)throw new Error("Storage isn't enabled for this Firebase project.");const ref=fbStorage.ref(folder+"/"+uuid());await ref.put(blob,blob.type?{contentType:blob.type}:undefined);return await ref.getDownloadURL()}
+const okVid=u=>typeof u==="string"&&/^(\/_blob\/|https:\/\/|idb:[\w-]+$)/.test(u);
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("sbr-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(k,b){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("v","readwrite");t.objectStore("v").put(b,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction("v").objectStore("v").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function setSrc(v,src){if(/^idb:/.test(src)){try{const b=await idbGet(src.slice(4));if(b)v.src=URL.createObjectURL(b)}catch(e){}}else v.src=src}
+const okLink=u=>typeof u==="string"&&/^https:\/\//.test(u);
+let vdraft=[],ldraft={},vobs=null;
+function renderMedia(){
+  const L=M.live||{},lv=$("liveBox");lv.innerHTML="";
+  const inSite=lkOK(L.lk),show=(L.on||L.when)&&(inSite||okLink(L.link));lv.hidden=!show;
+  if(show){
+    const tg=document.createElement("div");tg.className="tag"+(L.on?"":" soon");tg.textContent=L.on?"● Live now":"Upcoming live session";
+    const h=document.createElement("h3");h.textContent=L.title||"Live beauty session";
+    const p=document.createElement("p");
+    p.textContent=L.on?(L.note||"Join us now and ask your questions live."):((L.when?new Date(L.when).toLocaleString([],{dateStyle:"full",timeStyle:"short"}):"")+(L.note?" · "+L.note:""));
+    let a=null;
+    if(L.on&&inSite){a=document.createElement("button");a.className="btn";a.textContent="Watch live now";a.onclick=openViewer}
+    else if(okLink(L.link)){a=document.createElement("a");a.className="btn";a.href=L.link;a.target="_blank";a.rel="noopener";a.textContent=L.on?"Join live now":"Open session link"}
+    lv.append(tg,h,p);if(a)lv.append(a);
+  }
+  const vs=(M.videos||[]).filter(v=>okVid(v.src)),g=$("vgrid");
+  if(vobs){vobs.disconnect();vobs=null}
+  g.innerHTML="";$("vidSec").hidden=!vs.length;
+  if("IntersectionObserver" in window)vobs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.4});
+  vs.forEach(d=>{
+    const t=document.createElement("div");t.className="vt";
+    const v=document.createElement("video");setSrc(v,d.src);v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.autoplay=true;
+    const restart=()=>{v.currentTime=0;v.play().catch(()=>{})};
+    v.addEventListener("timeupdate",()=>{if(v.currentTime>=30)restart()});
+    v.addEventListener("ended",restart);
+    if(vobs)vobs.observe(v);
+    const mu=document.createElement("button");mu.className="mute";mu.textContent="🔇";mu.setAttribute("aria-label","Sound on or off");
+    mu.onclick=()=>{v.muted=!v.muted;mu.textContent=v.muted?"🔇":"🔊"};
+    const cap=document.createElement("div");cap.className="cap";
+    if(d.title){const x=document.createElement("div");x.textContent=d.title;cap.append(x)}
+    const pr=d.pid!=null&&d.pid!==""?prod(Number(d.pid)):null;
+    if(pr){const b=document.createElement("button");b.className="btn";b.textContent="Shop this look";b.onclick=()=>openPop(pr.id);cap.append(b)}
+    t.append(v,mu,cap);g.append(t);
+  });
+}
+async function saveMedia(videos,live,st){st.textContent="Saving…";try{await db.collection("media").doc("main").set({videos,live});st.textContent="Saved ✓ - live in the shop"}catch(e){st.textContent="Couldn't save. Try again."}}
+function vidLen(f){return new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{res(v.duration);URL.revokeObjectURL(v.src)};v.onerror=()=>res(0);setTimeout(()=>res(0),4000);v.src=URL.createObjectURL(f)})}
+function renderVids(){
+  const box=$("vids");box.innerHTML="";
+  const info=document.createElement("p");info.style.cssText="color:var(--mut);font-size:.85rem";
+  info.textContent="Videos autoplay muted on the shop and restart after 30 seconds at most. Use clips of 30 seconds or less"+(local?" (up to 50 MB each, saved in this browser).":" (up to 20 MB each).");
+  const top=document.createElement("div");top.style.cssText="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap";
+  const add=document.createElement("button");add.className="btn ghost";add.textContent="+ Add video";add.onclick=()=>{vdraft.push({id:Date.now(),title:"",src:"",pid:""});renderVids()};
+  const save=document.createElement("button");save.className="btn";save.textContent="Save videos";
+  const st=document.createElement("span");st.style.color="var(--mut)";
+  save.onclick=()=>saveMedia(vdraft.filter(d=>okVid(d.src)),M.live||{},st);
+  top.append(add,save,st);box.append(info,top);
+  vdraft.forEach((d,i)=>{
+    const row=document.createElement("div");row.className="pe";
+    const ti=document.createElement("input");ti.placeholder="Video title";ti.value=d.title||"";ti.style.flex="2 1 160px";ti.oninput=()=>d.title=ti.value;
+    const sel=document.createElement("select");sel.style.cssText="flex:1 1 160px;border:1px solid var(--line);background:var(--bg);padding:8px";
+    const o0=document.createElement("option");o0.value="";o0.textContent="No linked product";sel.append(o0);
+    P.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;sel.append(o)});
+    sel.value=d.pid??"";sel.onchange=()=>d.pid=sel.value;
+    const msg=document.createElement("span");msg.style.cssText="font-size:.8rem;color:var(--mut);flex:1 1 100%";
+    const pv=document.createElement("video");pv.muted=true;pv.controls=true;pv.style.cssText="width:90px;height:120px;object-fit:cover;background:#000";if(okVid(d.src))setSrc(pv,d.src);
+    row.append(ti,sel);
+    const fi=document.createElement("input");fi.type="file";fi.accept="video/*";
+    fi.onchange=async()=>{
+      const f=fi.files[0];if(!f)return;
+      if(!f.type.startsWith("video/"))return msg.textContent="Please choose a video file.";
+      const lim=(local||fbMode)?50:20;
+      if(f.size>lim*1024*1024)return msg.textContent="That file is over "+lim+" MB. Please compress or trim it.";
+      if(!local&&!fbMode&&!assetsNs)return msg.textContent="Video upload isn't available for this account.";
+      msg.textContent="Uploading…";
+      try{
+        const dur=await vidLen(f);
+        if(fbMode){d.src=await fbPut(f,"videos")}
+        else if(local){const id="v"+Date.now()+Math.random().toString(36).slice(2,6);await idbPut(id,f);d.src="idb:"+id}
+        else{const a=await assetsNs.upload(f);d.src=a.url}
+        await setSrc(pv,d.src);
+        msg.textContent=(dur>30?"This clip is longer than 30 seconds, so only the first 30 seconds will play. ":"")+"Uploaded. Click Save videos.";
+      }catch(e){msg.textContent="Couldn't upload that video. Try a smaller file."}
+    };row.append(fi);
+    const del=document.createElement("button");del.className="chip";del.textContent="Delete";del.onclick=()=>{vdraft.splice(i,1);renderVids()};
+    row.append(pv,del,msg);box.append(row);
+  });
+}
+const lkOK=c=>!!c&&/^wss:\/\//.test(c.url||"")&&/^https:\/\//.test(c.token||"");
+const LK_SRC="https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js";
+let lkRoom=null,lkLoaded=null,lkHost=false,lkName="Guest",lkEndLive=null;
+function loadLK(){return lkLoaded||(lkLoaded=new Promise((res,rej)=>{if(window.LivekitClient)return res();const x=document.createElement("script");x.src=LK_SRC;x.onload=res;x.onerror=()=>{lkLoaded=null;rej(new Error("Couldn't load the live video library."))};document.head.append(x)}))}
+async function lkToken(cfg,body){
+  const r=await fetch(cfg.token,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(r.status===401)throw new Error("Wrong host key.");
+  if(!r.ok)throw new Error("The live server refused the request.");
+  const j=await r.json();if(!j.token)throw new Error("The live server didn't return a token.");return j.token;
+}
+function lkShow(on){$("lpop").hidden=!on;document.body.style.overflow=on?"hidden":""}
+function lkLog(name,text,me){const d=document.createElement("div");d.className="lm"+(me?" me":"");const b=document.createElement("b");b.textContent=name+": ";d.append(b,document.createTextNode(text));const l=$("llog");l.append(d);l.scrollTop=l.scrollHeight}
+function lkCount(){if(lkRoom)$("lcount").textContent="👥 "+lkRoom.remoteParticipants.size+" watching"}
+function lkCleanup(){if(lkRoom){try{lkRoom.disconnect()}catch(e){}lkRoom=null}document.querySelectorAll("[data-lk]").forEach(e=>e.remove());$("lvid").srcObject=null;$("llog").innerHTML="";$("lwait").hidden=false;$("lcount").textContent=""}
+async function lkConnect(cfg,role,name,hostKey){
+  await loadLK();const LK=window.LivekitClient;
+  const token=await lkToken(cfg,{room:"somphil-live",role,name,identity:role==="host"?"host":"v-"+uuid(),hostKey:hostKey||""});
+  const room=new LK.Room({adaptiveStream:true,dynacast:true});
+  room.on(LK.RoomEvent.TrackSubscribed,t=>{
+    if(t.kind==="video"){t.attach($("lvid"));$("lwait").hidden=true}
+    else if(t.kind==="audio"){const a=t.attach();a.setAttribute("data-lk","1");document.body.append(a)}
+  });
+  room.on(LK.RoomEvent.TrackUnsubscribed,t=>{t.detach();if(t.kind==="video")$("lwait").hidden=false});
+  room.on(LK.RoomEvent.DataReceived,(payload,p)=>{try{const m=JSON.parse(new TextDecoder().decode(payload));if(m&&typeof m.t==="string")lkLog(String(m.n||(p&&p.name)||"Guest").slice(0,30),m.t.slice(0,200),false)}catch(e){}});
+  room.on(LK.RoomEvent.ParticipantConnected,lkCount);room.on(LK.RoomEvent.ParticipantDisconnected,lkCount);
+  room.on(LK.RoomEvent.Disconnected,()=>{$("lst").textContent=lkHost?"Disconnected":"The session has ended"});
+  await room.connect(cfg.url,token);
+  lkRoom=room;lkName=name;lkCount();
+  if(role==="host"){
+    await room.localParticipant.enableCameraAndMicrophone();
+    $("lvid").muted=true;$("lwait").hidden=true;
+    room.localParticipant.videoTrackPublications.forEach(p=>{if(p.track)p.track.attach($("lvid"))});
+  }else{try{await room.startAudio()}catch(e){}}
+}
+function lkSend(){const t=$("lmsg").value.trim();if(!t||!lkRoom)return;
+  lkRoom.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({n:lkName,t})),{reliable:true});
+  lkLog(lkName,t,true);$("lmsg").value=""}
+async function lkLeave(){const was=lkHost,end=lkEndLive;lkCleanup();lkShow(false);lkHost=false;lkEndLive=null;if(was&&end){try{await end()}catch(e){}}}
+function openViewer(){lkHost=false;lkShow(true);$("ljoin").hidden=false;$("lmain").hidden=true;$("ler").textContent=""}
+$("lgo").onclick=async()=>{
+  const n=$("lname").value.trim();if(!n)return $("ler").textContent="Please enter your name.";
+  const cfg=(M.live||{}).lk;if(!lkOK(cfg))return $("ler").textContent="Live isn't set up yet.";
+  $("lgo").disabled=true;$("ler").textContent="";
+  try{$("ljoin").hidden=true;$("lmain").hidden=false;$("lst").textContent="● Live";await lkConnect(cfg,"viewer",n)}
+  catch(e){lkCleanup();$("ljoin").hidden=false;$("lmain").hidden=true;$("ler").textContent=e.message||"Couldn't join the session."}
+  $("lgo").disabled=false;
+};
+$("lcancel").onclick=()=>lkShow(false);
+$("lleave").onclick=lkLeave;$("lsend").onclick=lkSend;$("lmsg").onkeydown=e=>{if(e.key==="Enter")lkSend()};
+async function startHost(cfg,key,st,live){
+  lkHost=true;lkEndLive=()=>saveMedia(M.videos||[],{...live,on:false},st);
+  lkShow(true);$("ljoin").hidden=true;$("lmain").hidden=false;$("lst").textContent="Connecting…";
+  try{await lkConnect(cfg,"host","Host",key);await saveMedia(M.videos||[],{...live,on:true},st);$("lst").textContent="● You are live"}
+  catch(e){lkCleanup();lkShow(false);lkHost=false;lkEndLive=null;st.textContent=(e&&e.message)||"Couldn't start the live session."}
+}
+function renderLiveEd(){
+  const box=$("livep");box.innerHTML="";
+  const info=document.createElement("p");info.style.cssText="color:var(--mut);font-size:.85rem";
+  info.textContent="Host your live session on Zoom, Google Meet, YouTube Live, Instagram, TikTok or WhatsApp and paste the https link here. Customers see a banner on the shop with a Join button.";
+  box.append(info);
+  const f=(label,type,key,ph)=>{const w=document.createElement("label");w.className="field";w.textContent=label;const e=document.createElement("input");e.type=type;e.placeholder=ph||"";e.value=ldraft[key]||"";e.oninput=()=>ldraft[key]=e.value.trim();w.append(e);return w};
+  box.append(f("Session title","text","title","Live makeup masterclass"),f("Join link (https)","url","link","https://…"),f("Date and time","datetime-local","when"),f("Short note (optional)","text","note","Bring your questions!"));
+  const cw=document.createElement("label");cw.className="field";cw.style.cssText+="flex-direction:row;align-items:center;gap:10px";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!ldraft.on;cb.onchange=()=>ldraft.on=cb.checked;
+  cw.append(cb,document.createTextNode("We are live right now"));box.append(cw);
+  ldraft.lk=ldraft.lk||{};
+  const hd=document.createElement("h3");hd.style.fontWeight="400";hd.textContent="Go live on the website";
+  const hi=document.createElement("p");hi.style.cssText="color:var(--mut);font-size:.85rem";hi.textContent="Needs a LiveKit server and the small token server from the live-server folder. Fill in both addresses, save, then start. Your camera and microphone need https.";
+  const fk=(label,key,ph)=>{const w=document.createElement("label");w.className="field";w.textContent=label;const e=document.createElement("input");e.placeholder=ph;e.value=ldraft.lk[key]||"";e.oninput=()=>ldraft.lk[key]=e.value.trim();w.append(e);return w};
+  const hk=document.createElement("input");hk.type="password";hk.placeholder="Host key";hk.autocomplete="off";hk.style.cssText="border:1px solid var(--line);background:var(--card);padding:10px;margin-right:8px";
+  const gl=document.createElement("button");gl.className="btn";gl.textContent="Start live on the site";
+  const gst=document.createElement("span");gst.style.cssText="display:block;margin-top:8px;color:var(--mut)";
+  gl.onclick=()=>{if(!lkOK(ldraft.lk)){gst.textContent="Enter the live server (wss://) and token server (https://) addresses first.";return}if(!hk.value){gst.textContent="Enter your host key.";return}gst.textContent="";startHost(ldraft.lk,hk.value,gst,ldraft)};
+  const hp=document.createElement("div");hp.style.cssText="margin:20px 0;padding:16px;border:1px solid var(--line);background:var(--card)";
+  hp.append(hd,hi,fk("Live server address","url","wss://your-project.livekit.cloud"),fk("Token server address","token","https://live.yourdomain.com/token"),hk,gl,gst);
+  box.append(hp);
+  const save=document.createElement("button");save.className="btn";save.textContent="Save live session";
+  const clr=document.createElement("button");clr.className="btn ghost";clr.style.marginLeft="8px";clr.textContent="Remove banner";
+  const st=document.createElement("span");st.style.cssText="margin-left:10px;color:var(--mut)";
+  const doSave=async(l)=>{if(l.link&&!okLink(l.link)){st.textContent="The link must start with https://";return}if(l.lk&&(l.lk.url||l.lk.token)&&!lkOK(l.lk)){st.textContent="Live server must start with wss:// and token server with https://";return}await saveMedia(M.videos||[],l,st)};
+  save.onclick=()=>doSave(ldraft);clr.onclick=()=>{ldraft={};doSave({}).then(renderLiveEd)};
+  box.append(save,clr,st);
+}
 function route(){
   const a=location.hash==="#admin";
   $("storefront").hidden=a;$("adminPage").hidden=!a;
@@ -392,8 +631,8 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 $("shopNow").onclick=$("goShop").onclick=()=>$("shop").scrollIntoView({behavior:"smooth"});
-$("tX").onclick=()=>{unlocked=false;location.hash=""};
-$("tO").onclick=()=>tab("orders");$("tP").onclick=()=>tab("prods");$("tA").onclick=()=>tab("acct");
+$("tX").onclick=()=>{unlocked=false;location.hash="";if(fbMode)fbAuth.signOut().then(()=>fbAuth.signInAnonymously()).catch(()=>{})};
+$("tO").onclick=()=>tab("orders");$("tP").onclick=()=>tab("prods");$("tA").onclick=()=>tab("acct");$("tV").onclick=()=>tab("vids");$("tL").onclick=()=>tab("livep");
 function renderProds(){
   const box=$("prods");box.innerHTML="";
   const top=document.createElement("div");top.style.cssText="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap";
@@ -426,7 +665,7 @@ function renderProds(){
     row.append(del);box.append(row);
   });
 }
-renderBar();renderGrid();route();
+renderBar();renderGrid();renderMedia();route();
 </script>
 </body>
 </html>
