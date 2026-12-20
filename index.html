@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SOMPHIL BEAUTY RANGES</title>
+<meta name="claude:search" content="Elegant online makeup boutique called SOMPHIL BEAUTY RANGES, in ivory, black and gold. Browse lipsticks, foundation, eyeshadow, mascara and more by category, add items to a cart and place an order with delivery details. Soft blush-pink boutique look. Similar to a small cosmetics e-commerce shop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1a1a1a;--on:#fff;--mut:#7d7468;--gold:#a8844b;--line:#e6ded1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--card:#1b1a18;--ink:#f3ece0;--on:#121110;--mut:#a89f90;--gold:#c9a56a;--line:#34312c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121110;--card:#1b1a18;--ink:#f3ece0;--on:#121110;--mut:#a89f90;--gold:#c9a56a;--line:#34312c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,.logo{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+.announce{background:#111;color:#e9dcc3;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:9px 10px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 28px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-size:clamp(.9rem,3vw,1.45rem);letter-spacing:.28em;text-align:center;text-transform:uppercase;white-space:nowrap;font-weight:400}
+.lnk{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;font-family:inherit}
+.lnk.l{justify-self:start}.lnk.r{justify-self:end}
+@media(max-width:560px){header{grid-template-columns:1fr auto;padding:14px 16px}header .l{display:none}.logo{text-align:left;letter-spacing:.14em;font-size:.9rem}}
+.btn{background:var(--ink);color:var(--on);border:1px solid var(--ink);border-radius:0;padding:12px 24px;cursor:pointer;font-family:inherit;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{padding:clamp(64px,12vw,130px) 24px;text-align:center;background:linear-gradient(135deg,#1a1412 0%,#3a2a24 55%,#5b4331 100%);color:#f3ece0}
+.hero small{letter-spacing:.38em;text-transform:uppercase;font-size:.7rem;color:#d4b886}
+.hero h1{font-weight:400;font-size:clamp(2rem,6vw,4rem);margin:14px 0;line-height:1.1}
+.hero p{max-width:480px;margin:0 auto 28px;color:#cfc3b0}
+.hero .btn{background:#f3ece0;color:#1a1a1a;border-color:#f3ece0}.hero .btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.strip{display:flex;justify-content:center;gap:10px clamp(16px,5vw,56px);flex-wrap:wrap;padding:18px;border-bottom:1px solid var(--line);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.sec{text-align:center;padding:60px 20px 6px}.sec h2{font-weight:400;font-size:clamp(1.6rem,4vw,2.3rem);margin:0}.sec p{color:var(--mut);margin:6px 0 0}
+.bar{display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:center;align-items:center;padding:20px;max-width:1200px;margin:auto}
+.chip{background:none;border:0;border-bottom:1px solid transparent;padding:6px 2px;cursor:pointer;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-family:inherit}
+.chip.on{color:var(--ink);border-bottom-color:var(--gold)}
+.bar input{flex:0 1 200px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 2px;font-size:.85rem;outline:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 22px;padding:10px 28px 80px;max-width:1200px;margin:auto}
+.card{display:flex;flex-direction:column;transition:transform .3s}.card:hover{transform:translateY(-3px)}
+.sw{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+.sw img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .sw img{transform:scale(1.04)}
+.card .b{padding:14px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-weight:400;font-size:1.1rem}
+.cat{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px;padding-top:8px}
+.card .btn{padding:9px 16px}
+.price{letter-spacing:.05em}
+.shades{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:1px solid var(--line)}.dot.on{border-color:var(--ink)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s;z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.drawer>header{position:static;display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer .body{flex:1;overflow:auto;padding:16px 20px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .sw2{width:46px;height:56px;flex:none;overflow:hidden}.item .t{flex:1;font-size:.9rem}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.field{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.field input,.field textarea,.field select{border:1px solid var(--line);background:var(--card);border-radius:0;padding:10px;font-size:.95rem;letter-spacing:0;text-transform:none}
+.tot{display:flex;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line);font-family:'Playfair Display',Georgia,serif;font-size:1.1rem}
+.msg{padding:20px;text-align:center}.ok{color:#2e6b3a}.err{color:#b3261e;font-size:.85rem}
+#note{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);background:#111;color:#f3ece0;padding:10px 18px;z-index:30;font-size:.85rem}
+.admin{max-width:1000px;margin:0 auto 60px;padding:24px 20px}.admin h2{font-weight:400}
+.ord{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;font-size:.9rem}.ord small{color:var(--mut)}
+#login>div{background:var(--card);border:1px solid var(--line);padding:28px;margin:20px auto}#acct>div{margin:0 auto}
+.pe{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:12px;border:1px solid var(--line);background:var(--card)}
+.pe input{border:1px solid var(--line);background:var(--bg);padding:8px;min-width:0}
+.pop{position:fixed;inset:0;background:#000b;z-index:25;display:flex;align-items:center;justify-content:center;padding:16px}.pop[hidden]{display:none}
+.pbox{position:relative;background:var(--bg);width:100%;max-width:860px;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+.pimg{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:6rem;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}
+.pinf{padding:34px 28px;display:flex;flex-direction:column;gap:12px}.pinf h2{margin:0;font-weight:400;font-size:1.8rem;line-height:1.15}
+.pclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem;z-index:2}
+@media(max-width:640px){.pbox{grid-template-columns:1fr}.pimg{aspect-ratio:1/1}.pinf{padding:22px 18px}}
+.veil{position:fixed;inset:0;background:#0007;z-index:15;display:none}.veil.on{display:block}
+.wa{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px;font-size:.85rem;z-index:6;box-shadow:0 2px 10px #0004}
+footer{background:#111;color:#bfb5a3;text-align:center;padding:44px 20px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+footer .logo{color:#f3ece0;margin-bottom:10px}footer a{color:#d4b886;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="note" class="msg" hidden></div>
+<div id="storefront">
+<div class="announce">Pay on delivery · Order by WhatsApp</div>
+<header><button class="lnk l" id="goShop">Shop</button><div class="logo">SOMPHIL BEAUTY RANGES</div><button class="lnk r" id="cartBtn">Cart (<span id="cnt">0</span>)</button></header>
+<div class="hero"><small>The collection</small><h1>Beauty, beautifully curated</h1><p>Lips, face, eyes and more, chosen to bring out your best.</p><button class="btn" id="shopNow">Shop now</button></div>
+<div class="strip"><span>Pay on delivery</span><span>Order via WhatsApp</span><span>Wide shade ranges</span></div>
+<div class="sec" id="shop"><h2>Shop the Collection</h2><p>Choose your shade and add it to your cart.</p></div>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<footer><div class="logo">SOMPHIL BEAUTY RANGES</div><div>© SOMPHIL BEAUTY RANGES · Pay on delivery</div><p><a href="#admin">Staff login</a></p></footer>
+<a class="wa" id="wa" hidden target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+<div class="pop" id="pop" hidden><div class="pbox" id="pbox"></div></div>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <header><strong>Your cart</strong><button class="chip" id="close">Close</button></header>
+  <div class="body" id="cbody"></div>
+  <div class="tot" id="tot" hidden><span>Total</span><span id="tv"></span></div>
+</aside>
+</div>
+<div id="adminPage" hidden>
+<header><span class="l"></span><div class="logo">SOMPHIL BEAUTY RANGES · Admin</div><a class="lnk r" href="#">Back to shop</a></header>
+<div id="admState" class="msg" hidden></div>
+<div class="admin" id="admin" hidden>
+<h2>Backend · SOMPHIL BEAUTY RANGES</h2>
+<div id="tabs" style="display:none;gap:8px;margin-bottom:14px"><button class="chip on" id="tO">Orders &amp; customers</button><button class="chip" id="tP">Products</button><button class="chip" id="tA">Account</button><button class="chip" id="tX">Log out</button></div>
+<div id="login"></div><div id="orders" hidden><p>Loading…</p></div><div id="prods" hidden></div><div id="acct" hidden></div></div>
+</div>
+
+<script>
+const CUR="GH₵";
+const WA="233245591369"; // WhatsApp number, digits only with country code, e.g. 233XXXXXXXXX
+const DEF=[
+["Velvet Matte Lipstick","Lips",14,"💄",["#b71c1c","#e57373","#880e4f","#6d4c41"]],
+["Glossy Plump Lip Gloss","Lips",11,"💋",["#f8bbd0","#ef9a9a","#ce93d8"]],
+["Lip Liner Pencil","Lips",8,"✏️",["#8d4e4e","#a1665e","#7b3f4b"]],
+["Skin Glow Foundation","Face",24,"🧴",["#f5d5c0","#e3b896","#c68e66","#8d5a3b","#5e3a24"]],
+["Full Cover Concealer","Face",15,"🫧",["#f3d1b8","#deb08a","#b98059","#7a4a2d"]],
+["Silk Setting Powder","Face",19,"☁️",["#f4e1d2","#d8b595","#9c6a45"]],
+["Peachy Cheek Blush","Face",13,"🍑",["#f4a58a","#e57a96","#c2185b"]],
+["Sun-Kissed Bronzer","Face",17,"☀️",["#c58b5a","#a56a3d"]],
+["Neutral Eyeshadow Palette","Eyes",28,"🎨",["#c9a27e","#7e5a63","#4a3b52"]],
+["Volume Boost Mascara","Eyes",12,"👁️",["#111111","#3e2723"]],
+["Precision Eyeliner","Eyes",10,"🖊️",["#000000","#4e342e","#1a237e"]],
+["Brow Sculpt Pencil","Eyes",9,"〰️",["#6d4c41","#4e342e","#212121"]],
+["Pro Brush Set (8 pcs)","Tools",26,"🖌️",["#e0b0b8"]],
+["Beauty Sponge Duo","Tools",9,"🧽",["#f8bbd0","#ffcc80"]],
+["Rose Setting Spray","Face",16,"🌹",["#f8bbd0"]],
+["Nail Polish Trio","Nails",15,"💅",["#d32f2f","#f48fb1","#6a1b9a"]]
+].map((p,i)=>({id:i,name:p[0],cat:p[1],price:p[2],icon:p[3],shades:p[4]}));
+let P=DEF;
+const prod=id=>P.find(p=>p.id===id);
+
+let cat="All",q="",cart=[],pick={};
+const $=s=>document.getElementById(s);
+const money=n=>CUR+n.toFixed(2);
+const okImg=u=>typeof u==="string"&&/^(data:image\/(jpeg|png|webp);base64,|\/_blob\/|https:\/\/)/.test(u);
+let assetsNs=null;
+function shrink(file,max,q){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("Couldn't process that image.")),"image/jpeg",q)};im.onerror=()=>rej(new Error("Couldn't read that image."));im.src=u})}
+async function uploadImg(file){
+  if(!file.type.startsWith("image/"))throw new Error("Please choose an image file.");
+  if(local){const b=await shrink(file,480,.7);return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}
+  if(!assetsNs)throw new Error("Photo upload isn't available for this account.");
+  const b=await shrink(file,800,.82);const a=await assetsNs.upload(b);return a.url;
+}
+let cats=["All",...new Set(P.map(p=>p.cat))];
+function setP(list){P=list;cats=["All",...new Set(P.map(p=>p.cat))];if(!cats.includes(cat))cat="All";cart=cart.filter(x=>prod(x.id));cart.forEach(x=>{if(!prod(x.id).shades[x.s])x.s=0});renderBar();renderGrid();upd()}
+
+function renderBar(){
+  $("bar").innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c===cat?" on":"");b.textContent=c;b.onclick=()=>{cat=c;renderBar();renderGrid()};$("bar").append(b)});
+  const i=document.createElement("input");i.placeholder="Search products";i.value=q;i.oninput=e=>{q=e.target.value;renderGrid()};$("bar").append(i);
+  i.addEventListener("blur",()=>{});
+}
+function renderGrid(){
+  const g=$("grid");g.innerHTML="";
+  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q.toLowerCase()));
+  if(!list.length){g.innerHTML="<p style='padding:20px'>No products found.</p>";return}
+  list.forEach(p=>{
+    const s=pick[p.id]??0;
+    const c=document.createElement("div");c.className="card";
+    const sw=document.createElement("div");sw.className="sw";sw.style.background=p.shades[s]+"33";sw.textContent=p.icon;
+    if(okImg(p.img)){const im=document.createElement("img");im.src=p.img;im.alt=p.name;im.loading="lazy";sw.textContent="";sw.append(im)}
+    sw.style.cursor="zoom-in";sw.onclick=()=>openPop(p.id);
+    const b=document.createElement("div");b.className="b";
+    const ct=document.createElement("div");ct.className="cat";ct.textContent=p.cat;
+    const h=document.createElement("h3");h.textContent=p.name;h.style.cursor="pointer";h.onclick=()=>openPop(p.id);
+    const sh=document.createElement("div");sh.className="shades";
+    if(p.shades.length>1)p.shades.forEach((col,k)=>{const d=document.createElement("span");d.className="dot"+(k===s?" on":"");d.style.background=col;d.title="Shade "+(k+1);d.onclick=()=>{pick[p.id]=k;renderGrid()};sh.append(d)});
+    const r=document.createElement("div");r.className="row";
+    const pr=document.createElement("span");pr.className="price";pr.textContent=money(p.price);
+    const a=document.createElement("button");a.className="btn";a.textContent="Add";a.onclick=()=>add(p.id,s);
+    r.append(pr,a);b.append(ct,h,sh,r);c.append(sw,b);g.append(c);
+  });
+}
+function add(id,s){
+  const k=id+"-"+s,f=cart.find(x=>x.k===k);
+  if(f)f.q++;else cart.push({k,id,s,q:1});
+  upd();if($("cartBtn").animate)$("cartBtn").animate([{transform:"scale(1.12)"},{transform:"scale(1)"}],200);
+}
+const total=()=>cart.reduce((t,x)=>t+prod(x.id).price*x.q,0);
+function upd(){$("cnt").textContent=cart.reduce((t,x)=>t+x.q,0);if($("drawer").classList.contains("open")&&view==="cart")renderCart()}
+
+let view="cart";
+function open(v){view=v;$("drawer").classList.add("open");$("veil").classList.add("on");v==="cart"?renderCart():0}
+function closeD(){$("drawer").classList.remove("open");$("veil").classList.remove("on")}
+$("cartBtn").onclick=()=>open("cart");$("close").onclick=closeD;$("veil").onclick=closeD;
+
+function renderCart(){
+  const b=$("cbody");b.innerHTML="";$("tot").hidden=!cart.length;
+  if(!cart.length){b.innerHTML="<div class='msg'>Your cart is empty.</div>";return}
+  cart.forEach(x=>{
+    const p=prod(x.id),it=document.createElement("div");it.className="item";
+    const sw=document.createElement("div");sw.className="sw2";sw.style.background=p.shades[x.s];
+    if(okImg(p.img)){const im=document.createElement("img");im.src=p.img;im.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:8px";sw.append(im)}
+    const t=document.createElement("div");t.className="t";t.textContent=p.name+(p.shades.length>1?" · Shade "+(x.s+1):"");
+    const q=document.createElement("div");q.className="qty";
+    const m=document.createElement("button");m.textContent="−";m.onclick=()=>{x.q--;if(x.q<1)cart=cart.filter(y=>y!==x);upd();renderCart()};
+    const n=document.createElement("span");n.textContent=" "+x.q+" ";
+    const pl=document.createElement("button");pl.textContent="+";pl.onclick=()=>{x.q++;upd();renderCart()};
+    q.append(m,n,pl);
+    const pr=document.createElement("div");pr.textContent=money(p.price*x.q);
+    it.append(sw,t,q,pr);b.append(it);
+  });
+  $("tv").textContent=money(total());
+  const go=document.createElement("button");go.className="btn";go.style.cssText="width:100%;margin-top:16px";go.textContent="Checkout";go.onclick=checkout;b.append(go);
+}
+function checkout(){
+  view="co";const b=$("cbody");
+  b.innerHTML=`<div class="field">Full name<input id="fn" autocomplete="name"></div>
+  <div class="field">Phone<input id="ph" type="tel" autocomplete="tel"></div>
+  <div class="field">Email (optional)<input id="em" type="email" autocomplete="email"></div>
+  <div class="field">Delivery address<textarea id="ad" rows="3"></textarea></div>
+  <div class="field">Payment<select id="pm"><option>Pay on delivery</option><option>Mobile money on delivery</option></select></div>
+  <div class="field">Notes (optional)<textarea id="nt" rows="2"></textarea></div>
+  <div class="err" id="er"></div>
+  <button class="btn" id="place" style="width:100%">Place order · ${money(total())}</button>
+  <button class="btn ghost" id="back" style="width:100%;margin-top:8px">Back to cart</button>`;
+  $("back").onclick=()=>{view="cart";renderCart()};
+  $("place").onclick=place;
+}
+let db=null,uid=null,owner=false,draft=[];
+async function place(){
+  const v=id=>$(id).value.trim();
+  if(!v("fn")||!v("ph")||!v("ad")){$("er").textContent="Please fill in your name, phone and address.";return}
+  const order={
+    ref:"RB-"+Math.random().toString(36).slice(2,8).toUpperCase(),
+    created:Date.now(),status:"new",
+    name:v("fn"),phone:v("ph"),email:v("em"),address:v("ad"),payment:$("pm").value,notes:v("nt"),
+    items:cart.map(x=>({name:prod(x.id).name,shade:prod(x.id).shades.length>1?x.s+1:null,qty:x.q,price:prod(x.id).price})),
+    total:total()
+  };
+  $("place").disabled=true;$("place").textContent="Placing order…";
+  let saved=false;
+  try{ if(db&&uid){const ref=db.collection("orders").doc(uid);let prev=[];try{const sn=await ref.get();if(sn.exists)prev=sn.data().list||[]}catch(e){}await ref.set({list:[...prev,order]});saved=true} }catch(e){console.error(e)}
+  const lines=order.items.map(i=>`${i.qty} x ${i.name}${i.shade?" (shade "+i.shade+")":""}`).join("\n");
+  const b=$("cbody");b.innerHTML="";
+  const m=document.createElement("div");m.className="msg";
+  const h=document.createElement("h2");h.className="ok";h.textContent="Thank you, "+order.name.split(" ")[0]+"!";
+  const p1=document.createElement("p");p1.textContent="Order "+order.ref+" · "+money(order.total);
+  const p2=document.createElement("p");
+  p2.textContent=(saved&&!local)?"We've received your order and will call you on "+order.phone+" to confirm delivery.":"We couldn't send your order automatically. Please copy it below and send it to the shop so it can be processed.";
+  m.append(h,p1,p2);
+  if(!saved||local){const t=document.createElement("textarea");t.readOnly=true;t.rows=8;t.style.cssText="width:100%;margin-top:8px";t.value=`Order ${order.ref}\n${lines}\nTotal ${money(order.total)}\n${order.name}, ${order.phone}\n${order.address}\n${order.payment}`;m.append(t)}
+  if(WA){const wl=document.createElement("a");wl.className="btn";wl.style.cssText="display:inline-block;margin-top:12px;text-decoration:none";wl.target="_blank";wl.rel="noopener";wl.textContent="Send order on WhatsApp";
+    wl.href="https://wa.me/"+WA+"?text="+encodeURIComponent(`New order ${order.ref}\n${lines}\nTotal: ${money(order.total)}\nName: ${order.name}\nPhone: ${order.phone}\nAddress: ${order.address}\nPayment: ${order.payment}`+(order.notes?`\nNotes: ${order.notes}`:""));m.append(wl)}
+  b.append(m);$("tot").hidden=true;
+  cart=[];upd();
+}
+
+function localDb(){
+  const K="sbr:",rd=p=>{try{return JSON.parse(localStorage.getItem(K+p))}catch(e){return null}},wr=(p,v)=>localStorage.setItem(K+p,JSON.stringify(v));
+  const ix=c=>rd("idx:"+c)||[];
+  const snapDoc=(p)=>{const v=rd(p);return{exists:v!==null,data:()=>v}};
+  const doc=(c,id)=>({
+    get:async()=>snapDoc(c+"/"+id),
+    set:async v=>{wr(c+"/"+id,v);const i=ix(c);if(!i.includes(id)){i.push(id);wr("idx:"+c,i)}window.dispatchEvent(new Event("sbr"))},
+    onSnapshot:cb=>{const f=()=>cb(snapDoc(c+"/"+id));f();window.addEventListener("sbr",f);window.addEventListener("storage",f)}
+  });
+  return{collection:c=>({doc:id=>doc(c,id),onSnapshot:cb=>{const f=()=>cb({docs:ix(c).map(id=>({data:()=>rd(c+"/"+id)}))});f();window.addEventListener("sbr",f);window.addEventListener("storage",f)}})};
+}
+let local=false,ready=false;
+(async()=>{
+  try{
+    let c=null;try{c=await claude.use("db")}catch(e){}
+    if(!c&&typeof claude!=="undefined")return;
+    if(!c){local=true;c=localDb();uid="local";owner=true;
+      const p=document.createElement("p");p.style.cssText="color:var(--mut);font-size:.85rem";p.textContent="Browser mode: orders, products and login are saved in this browser only. Customers' orders also reach you on WhatsApp.";$("admin").insertBefore(p,$("tabs"))}
+    db=c;
+    if(!local)try{assetsNs=await claude.use("assets")}catch(e){}
+    db.collection("catalog").doc("main").onSnapshot(sn=>{if(sn.exists&&Array.isArray(sn.data().items)&&sn.data().items.length)setP(sn.data().items)},()=>{});
+    let u=null;if(!local)try{u=await claude.use("user")}catch(e){}
+    if(u)try{uid=await u.id()}catch(e){}
+    if(local||(u&&await u.isOwner())){
+      owner=true;
+      db.collection("orders").onSnapshot(s=>{
+        const box=$("orders");box.innerHTML="";
+        const docs=[...s.docs].flatMap(d=>d.data().list||[]).sort((a,b)=>b.created-a.created);
+        if(!docs.length){box.textContent="No orders yet.";return}
+        docs.forEach(o=>{
+          const d=document.createElement("div");d.className="ord";
+          const t=document.createElement("strong");t.textContent=o.ref+" · "+money(o.total)+" · "+o.status;
+          const s1=document.createElement("div");s1.textContent=(o.items||[]).map(i=>i.qty+"× "+i.name+(i.shade?" (shade "+i.shade+")":"")).join(", ");
+          const s2=document.createElement("small");s2.textContent=o.name+" · "+o.phone+" · "+o.address+" · "+o.payment+(o.notes?" · "+o.notes:"")+" · "+new Date(o.created).toLocaleString();
+          d.append(t,s1,s2);box.append(d);
+        });
+      },()=>{$("orders").textContent="Couldn't load orders."});
+    }
+  }catch(e){console.error(e)}finally{ready=true;setTimeout(route,0)}
+})();
+if(WA){$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello SOMPHIL BEAUTY RANGES, I have a question.");$("wa").hidden=false}
+
+function note(t){const n=$("note");n.textContent=t;n.hidden=false;setTimeout(()=>n.hidden=true,5000)}
+const DEF_USER="admin",DEF_PASS="Somphil@2026";
+let unlocked=false;
+const authDoc=()=>db.collection("settings").doc("auth");
+async function hash(pw,salt){
+  const t=salt+":"+pw;
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  let h1=5381,h2=52711;for(const ch of t){h1=(h1*33)^ch.charCodeAt(0);h2=(h2*31+ch.charCodeAt(0))|0}return "f"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+const uuid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);
+async function getAuth(){try{const sn=await authDoc().get();return sn.exists?sn.data():null}catch(e){return undefined}}
+function tab(n){["orders","prods","acct"].forEach(k=>$(k).hidden=k!==n);$("tO").classList.toggle("on",n==="orders");$("tP").classList.toggle("on",n==="prods");$("tA").classList.toggle("on",n==="acct");
+  if(n==="prods"){draft=JSON.parse(JSON.stringify(P));renderProds()}
+  if(n==="acct")renderAcct(false)}
+function showTabs(){unlocked=true;$("login").innerHTML="";$("tabs").style.display="flex";tab("orders")}
+function lock(){unlocked=false;$("tabs").style.display="none";["orders","prods","acct"].forEach(k=>$(k).hidden=true);renderLogin()}
+function fld(label,type,id){const d=document.createElement("label");d.className="field";d.textContent=label;const e=document.createElement("input");e.type=type;e.id=id;e.autocomplete=type==="password"?"current-password":"username";d.append(e);return d}
+async function renderLogin(){
+  const box=$("login");box.innerHTML="";
+  const a=await getAuth();
+  const w=document.createElement("div");w.style.cssText="max-width:340px";
+  const h=document.createElement("h3");h.textContent="Admin login";
+  const er=document.createElement("div");er.className="err";
+  const go=document.createElement("button");go.className="btn";go.textContent="Sign in";
+  w.append(h,fld("Username","text","lu"),fld("Password","password","lp"),er,go);
+  if(a===null){const hint=document.createElement("p");hint.style.cssText="font-size:.85rem;color:var(--mut)";hint.textContent="First time? Default login: "+DEF_USER+" / "+DEF_PASS+". You'll be asked to set your own right after.";w.append(hint)}
+  if(a===undefined)er.textContent="Couldn't load login settings. Check your connection and reopen Admin.";
+  go.onclick=async()=>{
+    er.textContent="";const u=$("lu").value.trim(),p=$("lp").value;
+    const cur=await getAuth();
+    if(cur===undefined){er.textContent="Couldn't load login settings.";return}
+    let ok=false;
+    if(cur===null)ok=u===DEF_USER&&p===DEF_PASS;else ok=u===cur.user&&await hash(p,cur.salt)===cur.hash;
+    if(!ok){er.textContent="Wrong username or password.";return}
+    if(cur===null){unlocked=true;box.innerHTML="";renderAcct(true)}else showTabs();
+  };
+  box.append(w);
+}
+function renderAcct(first){
+  const box=first?$("login"):$("acct");box.innerHTML="";
+  const w=document.createElement("div");w.style.maxWidth="340px";
+  const h=document.createElement("h3");h.textContent=first?"Set your own login to continue":"Change login details";
+  w.append(h);
+  if(!first)w.append(fld("Current password","password","ac"));
+  w.append(fld("New username","text","nu"),fld("New password (8+ characters)","password","np"),fld("Confirm new password","password","np2"));
+  const er=document.createElement("div");er.className="err";
+  const go=document.createElement("button");go.className="btn";go.textContent="Save login details";
+  w.append(er,go);
+  go.onclick=async()=>{
+    er.textContent="";
+    const u=$("nu").value.trim(),p=$("np").value;
+    if(u.length<3)return er.textContent="Username must be at least 3 characters.";
+    if(p.length<8)return er.textContent="Password must be at least 8 characters.";
+    if(p!==$("np2").value)return er.textContent="Passwords don't match.";
+    if(first&&p===DEF_PASS)return er.textContent="Please choose a different password from the default.";
+    try{
+      if(!first){const cur=await getAuth();if(!cur||await hash($("ac").value,cur.salt)!==cur.hash)return er.textContent="Current password is wrong."}
+      const salt=uuid();
+      await authDoc().set({user:u,salt,hash:await hash(p,salt),updated:Date.now()});
+      note("Login details saved.");
+      if(first)showTabs();else renderAcct(false);
+    }catch(e){er.textContent="Couldn't save. Try again."}
+  };
+  box.append(w);
+}
+function closePop(){$("pop").hidden=true;document.body.style.overflow=""}
+function openPop(id){$("pop").hidden=false;document.body.style.overflow="hidden";renderPop(id)}
+function renderPop(id){
+  const p=prod(id);if(!p)return closePop();
+  const s=Math.min(pick[id]??0,p.shades.length-1),box=$("pbox");box.innerHTML="";
+  const im=document.createElement("div");im.className="pimg";im.style.background=p.shades[s]+"33";
+  if(okImg(p.img)){const i=document.createElement("img");i.src=p.img;i.alt=p.name;im.append(i)}else im.textContent=p.icon;
+  const inf=document.createElement("div");inf.className="pinf";
+  const x=document.createElement("button");x.className="pclose";x.textContent="✕";x.setAttribute("aria-label","Close");x.onclick=closePop;
+  const ct=document.createElement("div");ct.className="cat";ct.textContent=p.cat;
+  const h=document.createElement("h2");h.textContent=p.name;
+  const pr=document.createElement("div");pr.className="price";pr.style.fontSize="1.2rem";pr.textContent=money(p.price);
+  inf.append(ct,h,pr);
+  if(p.desc){const d=document.createElement("p");d.style.cssText="margin:0;color:var(--mut)";d.textContent=p.desc;inf.append(d)}
+  if(p.shades.length>1){
+    const lb=document.createElement("div");lb.style.cssText="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)";lb.textContent="Shade "+(s+1)+" of "+p.shades.length;
+    const sh=document.createElement("div");sh.className="shades";sh.style.gap="10px";
+    p.shades.forEach((col,k)=>{const d=document.createElement("span");d.className="dot"+(k===s?" on":"");d.style.cssText+="width:28px;height:28px;background:"+col;d.onclick=()=>{pick[id]=k;renderPop(id);renderGrid()};sh.append(d)});
+    inf.append(lb,sh);
+  }
+  const add2=document.createElement("button");add2.className="btn";add2.style.marginTop="auto";add2.textContent="Add to cart · "+money(p.price);
+  add2.onclick=()=>{add(id,s);closePop();note("Added to your cart")};
+  inf.append(add2);box.append(x,im,inf);
+}
+$("pop").onclick=e=>{if(e.target===$("pop"))closePop()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+function route(){
+  const a=location.hash==="#admin";
+  $("storefront").hidden=a;$("adminPage").hidden=!a;
+  if(!a){window.scrollTo(0,0);return}
+  const st=$("admState"),ad=$("admin");ad.hidden=true;st.hidden=false;
+  if(!ready){st.textContent="Loading…";return}
+  if(!db){st.textContent="Sign in to claude.ai as the shop owner to open the backend.";return}
+  if(!owner){st.textContent="The backend is for the shop owner only.";return}
+  st.hidden=true;ad.hidden=false;if(!unlocked)lock();
+}
+window.addEventListener("hashchange",route);
+$("shopNow").onclick=$("goShop").onclick=()=>$("shop").scrollIntoView({behavior:"smooth"});
+$("tX").onclick=()=>{unlocked=false;location.hash=""};
+$("tO").onclick=()=>tab("orders");$("tP").onclick=()=>tab("prods");$("tA").onclick=()=>tab("acct");
+function renderProds(){
+  const box=$("prods");box.innerHTML="";
+  const top=document.createElement("div");top.style.cssText="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap";
+  const add=document.createElement("button");add.className="btn ghost";add.textContent="+ Add product";
+  add.onclick=()=>{draft.push({id:Date.now(),name:"New product",cat:"Face",price:10,icon:"✨",shades:["#e0b0b8"]});renderProds()};
+  const save=document.createElement("button");save.className="btn";save.textContent="Save changes";
+  const st=document.createElement("span");st.style.color="var(--mut)";
+  save.onclick=async()=>{st.textContent="Saving…";try{await db.collection("catalog").doc("main").set({items:draft});st.textContent="Saved ✓ - live in the shop"}catch(e){st.textContent="Couldn't save. Try again."}};
+  top.append(add,save,st);box.append(top);
+  draft.forEach((d,i)=>{
+    const row=document.createElement("div");row.className="pe";
+    const f=(val,ph,w,fn,type)=>{const e=document.createElement("input");e.value=val;e.placeholder=ph;e.style.flex=w;if(type)e.type=type;if(type==="number")e.step="0.01";e.oninput=()=>fn(e.value);return e};
+    row.append(
+      f(d.name,"Name","2 1 160px",v=>d.name=v),
+      f(d.cat,"Category","1 1 90px",v=>d.cat=v.trim()||"Other"),
+      f(d.price,"Price","0 1 80px",v=>d.price=parseFloat(v)||0,"number"),
+      f(d.icon,"Icon","0 1 54px",v=>d.icon=v),
+      f(d.shades.join(", "),"Shade colours e.g. #b71c1c, #e57373","2 1 180px",v=>{const a=v.split(",").map(x=>x.trim()).filter(x=>/^#[0-9a-f]{3,8}$/i.test(x));d.shades=a.length?a:["#e0b0b8"]})
+    );
+    row.append(f(d.desc||"","Short description (shown when a customer taps the photo)","1 1 100%",v=>d.desc=v));
+    const ph=document.createElement("div");ph.style.cssText="display:flex;align-items:center;gap:8px;flex:1 1 100%;flex-wrap:wrap";
+    const th=document.createElement("div");th.style.cssText="width:44px;height:44px;border-radius:8px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center";
+    const drawTh=()=>{th.innerHTML="";if(okImg(d.img)){const im=document.createElement("img");im.src=d.img;im.style.cssText="width:100%;height:100%;object-fit:cover";th.append(im)}else th.textContent=d.icon};drawTh();
+    const fi=document.createElement("input");fi.type="file";fi.accept="image/*";
+    const msg=document.createElement("span");msg.style.cssText="font-size:.8rem;color:var(--mut)";
+    fi.onchange=async()=>{const file=fi.files[0];if(!file)return;msg.textContent="Uploading…";try{d.img=await uploadImg(file);drawTh();msg.textContent="Photo added. Click Save changes."}catch(e){msg.textContent=(e&&e.message)||"Couldn't upload that image."}};
+    const rm=document.createElement("button");rm.className="chip";rm.textContent="Remove photo";rm.onclick=()=>{d.img="";drawTh();fi.value=""};
+    ph.append(th,fi,rm,msg);row.append(ph);
+    const del=document.createElement("button");del.className="chip";del.textContent="Delete";del.onclick=()=>{draft.splice(i,1);renderProds()};
+    row.append(del);box.append(row);
+  });
+}
+renderBar();renderGrid();route();
+</script>
+</body>
+</html>
